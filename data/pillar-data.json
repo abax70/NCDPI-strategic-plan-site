@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-09",
+  "lastUpdated": "2026-12-07",
   "pillars": [
     {
       "pillarId": "P1",
@@ -413,6 +413,14 @@
           ],
           "stories": [
             {
+              "blogNum": 70,
+              "title": "Supporting student transitions through NC College Connect",
+              "url": "https://www.dpi.nc.gov/blog/2026/11/17/supporting-student-transitions-through-nc-college-connect",
+              "publishDate": "November 17, 2026",
+              "county": "",
+              "rationale": "NC College Connect is a named college-access program in this focus area, offering direct admission to NC colleges and universities"
+            },
+            {
               "blogNum": 65,
               "title": "STEM Schools of Distinction among many recipients recognized during the North Carolina State Board of Education September Meeting",
               "url": "https://www.dpi.nc.gov/blog/2026/09/09/stem-schools-distinction-among-many-recipients-recognized-during-north-carolina-state-board",
@@ -610,6 +618,14 @@
             }
           ],
           "stories": [
+            {
+              "blogNum": 70,
+              "title": "Supporting student transitions through NC College Connect",
+              "url": "https://www.dpi.nc.gov/blog/2026/11/17/supporting-student-transitions-through-nc-college-connect",
+              "publishDate": "November 17, 2026",
+              "county": "",
+              "rationale": "Direct admission helps graduates take their next step into college"
+            },
             {
               "blogNum": 64,
               "title": "Back to School Message 2026-27",
@@ -939,7 +955,7 @@
               "actionName": "Advocate for Competitive Compensation",
               "actionDesc": "Advocate to the North Carolina General Assembly, in partnership with educators, business leaders and community leaders, for competitive teacher, principal and other school staff compensation, including pay for advanced degrees.",
               "launchDate": "2026-11-01",
-              "launchText": "Launches in November, 2026",
+              "launchText": "Planned for November, 2026",
               "hasStarted": false,
               "status": "Not Started"
             },
@@ -948,7 +964,7 @@
               "actionName": "Revise Principal Compensation Model",
               "actionDesc": "Develop and advocate for a revised principal compensation model with partners that includes increased base pay, factors for school complexity and retention incentives to better attract and keep leaders in the schools that need them most.",
               "launchDate": "2026-11-01",
-              "launchText": "Launches in November, 2026",
+              "launchText": "Planned for November, 2026",
               "hasStarted": false,
               "status": "Not Started"
             }
@@ -2289,7 +2305,7 @@
               "actionName": "School Funding Model Reform",
               "actionDesc": "Explore reforms to North Carolina’s school funding model to ensure allocations are transparent, flexible and based on student needs.",
               "launchDate": "2026-11-01",
-              "launchText": "Launches in November, 2026",
+              "launchText": "Planned for November, 2026",
               "hasStarted": false,
               "status": "Not Started"
             },
@@ -2673,7 +2689,7 @@
               "actionName": "Advocate for Public School Investments",
               "actionDesc": "Work with partners to advocate for investments in public schools, especially for initiatives for improving student achievement and school infrastructure.",
               "launchDate": "2026-11-01",
-              "launchText": "Launches in November, 2026",
+              "launchText": "Planned for November, 2026",
               "hasStarted": false,
               "status": "Not Started"
             },
