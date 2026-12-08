@@ -1,25 +1,26 @@
 ---
 cc_status: warm
 cc_strand: strategic-plan
-cc_updated: 2026-11-09
+cc_updated: 2026-12-07
 ---
 
 # HANDOFF — NCDPI Strategic Plan Site
 
-_Last updated: 2026-11-09. Session records: CHANGELOG.md._
+_Last updated: 2026-12-07. Session records: CHANGELOG.md._
 
 ## State
 
-- **11/9 refresh DEPLOYED 11/9** — pushed `2df1fb0` 4:20 pm ET; live stamp
-  "Nov 9, 2026"; 177 story matches (BlogNum 69, Golden LEAF, P1.F2); 110
-  actions, 10 moved Not Started → In Progress since 10/28. 5 past-due
-  labels, 4 "Launches in November, 2026". Blog walked through 11/4; next
-  walk starts from 11/4.
-- **Next refresh: early December (12/1 or soon after).** The 4 November
-  labels go stale on 12/1 — Not Started ones flip to past-due "Planned for
-  November". Andy's standing call: build as of the run date and let late
-  items show late; don't backdate or wait on the sheet owner. (The 11/2–3
-  pre-board run was missed; don't let a month rollover sit.)
+- **12/7 refresh + AP badge DEPLOYED 12/7** — pushed `6c074a4` 5:17 pm ET;
+  live stamp "Dec 7, 2026"; 179 story matches (BlogNum 70, NC College
+  Connect, P1.F4 + P1.F5); Smartsheet zero churn since 11/9. 9 past-due
+  labels, 3 "Launches in December, 2026" (P5.F1.A2, P6.F4.A4, P8.F3.A4).
+  Blog walked through 12/3; next walk starts from 12/3.
+- AP badge is the 2025-26 version on both AP measures; **AP values
+  untouched — wait for Geoff** (Central Command, 12/7).
+- **Next refresh: early January (1/1 or soon after).** The 3 December labels
+  go stale on 1/1. Andy's standing call: build as of the run date and let
+  late items show late; don't backdate or wait on the sheet owner. (Late
+  twice now: 11/2–3 missed, December ran 12/7.)
 - Routine refreshes now run via `/refresh-site`
   (`.claude/skills/refresh-site/SKILL.md`).
 - 10/1 SBE values still live: P1.M1 89.0, P1.M10 59.2, P6.M1a 521, P6.M1b
@@ -36,6 +37,11 @@ _Last updated: 2026-11-09. Session records: CHANGELOG.md._
 - `build-measures.py` (BiN) still writes `actual: None` and derives status
   from baselines only — never regen `measures.json` without porting the 9/29
   pillar-builder fix (`61790d6`) first. `verify-2026-actuals.py` catches a wipe.
+- `build-measures.py` refreshes `badgePressReleaseUrl` from
+  `LandingPage_MeasureDetailsText.csv` (image/alt are PRESERVE). AP's CSV
+  URL was updated 12/7; **CGR's CSV row still has the 2025 release** — a
+  regen would revert the live 2026 CGR link. Fix the CSV cell with the
+  queue-3 port.
 - Geoff's sheet still has "did not got to school" in P4.M6a's goal; JSON
   fixed (`770ab75`); a `build-pillar-measures.py` regen restores the typo
   until the sheet cell is fixed.
@@ -50,9 +56,10 @@ _Last updated: 2026-11-09. Session records: CHANGELOG.md._
 
 ## Next session queue
 
-1. **Geoff's open questions** — no answers since 9/4; all in
-   `notes/geoff-open-questions.md` (past-due wording, etc.). Surface only if
-   Andy brings Geoff news.
+1. **Geoff's open questions — PARKED** (Andy 12/7: Geoff has gone quiet).
+   No answers since 9/4; all in `notes/geoff-open-questions.md`. Do not
+   raise at kickoff; resume only when Andy brings Geoff news (incl. new AP
+   numbers).
 2. **Two BiN source links need a human** (`data/measures.json`): P8.M2's
    Statistical Profile link 403s to scripted clients
    (`apps.schools.nc.gov/public/f?p=145:11::::::`) — Andy must click it;

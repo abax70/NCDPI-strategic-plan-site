@@ -2,6 +2,44 @@
 
 Newest session first. Started 2026-07-15; earlier history lives in `git log`.
 
+## 2026-12-07 — AP badge swap + December refresh — DEPLOYED
+
+- **AP badge → 2025-26 version** (Hallie's file,
+  `images/Badges/25-26_Badges-AP.svg`) on both AP measures in
+  `measures.json`: image, alt text now ends ", 2025-2026" (CGR precedent),
+  press release → 2026-12-03 AP release (200 OK). Also updated the URL in
+  `LandingPage_MeasureDetailsText.csv`, because `build-measures.py` refreshes
+  `badgePressReleaseUrl` from that CSV (image/alt are PRESERVE fields). AP
+  values untouched per Central Command: wait for Geoff. Old `Badges-AP.svg`
+  kept, unreferenced.
+- Found while doing it: the CSV still carries the **2025** CGR press release,
+  so a BiN regen would revert CGR's live 2026 link. Not fixed (out of scope);
+  in HANDOFF Traps.
+- Walked dpi.nc.gov/blog pages 0–2 past 11/4: two new posts. **Added** the
+  11/17 NC College Connect post as BlogNum 70 (statewide, no county), matched
+  to P1.F4 (action P1.F4.A1 names NC College Connect) + P1.F5. 177 → 179.
+  **Excluded** the 12/3 Catawba County Schools merger statement (governance
+  statement, no decision yet; same rule as 10/1 and 10/21). Archive:
+  `data/_Archive/blog_posts_2026-12-07_pre-update.csv`; draft:
+  `data/blog_focus_area_matches_draft_2026-12-07.csv`.
+- Smartsheet live pull: **zero status or launch-date churn since 11/9**;
+  snapshot not committed. November rollover: past-due labels 5 → 9 (adds
+  P2.F3.A1, P2.F3.A2, P6.F4.A3, P8.F3.A3 "Planned for November"); 3
+  "Launches in December, 2026" (P5.F1.A2, P6.F4.A4, P8.F3.A4).
+- Stamp 2026-11-09 → 2026-12-07. All five verify tools PASS (charts 8×3,
+  bin-chips 14, chart-scales 36, value-labels 124 × 4 widths,
+  2026-actuals). Local render of both AP carousel slides: new badge loads,
+  zero console errors.
+- Pushed `ac247a1..6c074a4` at 22:17 UTC (5:17 pm ET); live JSON showed
+  2026-12-07 within ~35 s. Live spot-check: new badge + alt + link on both
+  AP slides, College Connect story under P1.F4 and P1.F5 on `?p=1` Stories,
+  footer "Dec 7, 2026", zero console errors.
+- Andy: Geoff has gone quiet; his open questions are parked until Andy
+  brings news.
+- CALIBRATION: kickoff raised 1 confirmed flag (December refresh overdue —
+  real: build reconciled 4 newly stale November labels); 2 decisions put to
+  Andy (badge text/link, story matches).
+
 ## 2026-11-09 — story refresh + Smartsheet churn — DEPLOYED
 
 - **The pre-board re-run queued for 11/2–11/3 never ran.** No data commit
