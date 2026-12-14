@@ -1,23 +1,30 @@
+---
+purpose: Standing rules for Claude sessions in NCDPI-strategic-plan-site. Live status lives in HANDOFF.md, not here.
+updated: 2026-12-14
+---
+
 # CLAUDE.md — NCDPI Strategic Plan Site
 
-## Git state (updated 2026-07-16)
+The public dashboard for NCDPI's strategic plan: pillar pages (`index.html`,
+`pillar.html`), the Best in Nation page (`best-in-nation.html`), measures and
+action statuses built from the plan's Smartsheet, and matched blog "stories."
+Served by GitHub Pages from `master`.
 
-The old "intentionally diverged from origin — do not reconcile" situation is **resolved**: the
-divergence healed once the desktop pushed its history, and this laptop fast-forwarded to
-`origin/master` on 2026-07-16. Normal git workflow applies here now (still: ask Andy before
-committing, per global rules).
+## How work runs here
+- **Monthly refresh:** the `/refresh-site` skill (`.claude/skills/refresh-site/`)
+  is the recipe. Build as of the run date and let late items show late; never
+  backdate or wait on a sheet owner (Andy's standing call).
+- The other project skills cover the pieces: `rebuild-data`, `refresh-blogs`,
+  `check-data`, `check-images`, `review-dashboard`, `dashboard-accessibility`.
+- Read HANDOFF.md's "Traps (live)" before regenerating any `data/*.json`.
 
-One cross-machine quirk to know: files sometimes show as modified with **line-ending-only churn**
-(CRLF/LF, Windows host vs container; no `.gitattributes` in the repo). Verify with
-`git diff --ignore-cr-at-eol` — if that's empty, the "changes" are noise and safe to
-`git restore` with Andy's ok. Don't commit line-ending churn.
-
-This repo is **public** (served via GitHub Pages) — never commit data/check files (e.g.
-`checkdata_*.txt`, `data/*.csv`) without checking first, and never commit
-`data/.smartsheet-token`.
-
-## Running this project in the container sandbox
-The `.devcontainer/` is already here. In VS Code: **Open Folder** → `Ctrl+Shift+P` →
-**"Dev Containers: Reopen in Container."** (Requires Podman Desktop running + the VS Code setting
-`dev.containers.dockerPath` pointing at the full `podman.exe` path.) See the **Claude-Sandbox** repo
-for the image, the autonomous wrapper, and full docs.
+## Rules
+- **This repo is public.** Never commit check files (`checkdata_*.txt`),
+  scratch CSVs, or `data/.smartsheet-token`. Check `git status` before every
+  commit.
+- **Pushing to `master` deploys the live site**, so a push needs Andy's yes
+  (or `/wrapup`). Local commits at each checkpoint need no approval.
+- Line endings are normalized by `.gitattributes`; if a file shows as changed
+  but `git diff --ignore-cr-at-eol` is empty, it is noise: don't commit it.
+- Charts follow NCDPI conventions via `chart-chooser` / `chart-creator`; pin CDN
+  library versions and verify charts render before calling a build done.
