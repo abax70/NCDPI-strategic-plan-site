@@ -22,13 +22,13 @@
     "badgeImageUrl": null,
     "badgeAltText": null,
     "badgePressReleaseUrl": null,
-    "statusType": "approaching-target",
-    "statusLabel": "Approaching Target — 99,397",
+    "statusType": "on-target",
+    "statusLabel": "On Target — 102,018",
     "statusOverride": null,
-    "currentValue": "99,397",
-    "currentDescription": "Number of high school students enrolled in at least one AP course (2024–25)",
+    "currentValue": "102,018",
+    "currentDescription": "Number of high school students enrolled in at least one AP course (2026–27)",
     "whyItCounts": null,
-    "nextUpdate": "December 2026",
+    "nextUpdate": "December 2027",
     "notes": null,
     "dataSeries": [
       {
@@ -47,7 +47,7 @@
         "year": "2026",
         "baseline": null,
         "target": 101500.0,
-        "actual": null
+        "actual": 102018.0
       },
       {
         "year": "2027",

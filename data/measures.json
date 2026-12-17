@@ -90,19 +90,19 @@
     "valueFormat": "#.#",
     "yAxisMax": 24.0,
     "sourceLabel": "ACT",
-    "sourceUrl": "https://www.act.org/content/act/en/research/services-and-resources/data-and-visualization/grad-class-database-2025.html",
+    "sourceUrl": "https://www.act.org/content/act/en/research/services-and-resources/data-and-visualization/grad-class-database-2026.html",
     "sourceHtml": null,
     "moreDataUrl": "https://www.dpi.nc.gov/districts-schools/accountability-and-testing/school-accountability-and-reporting/act-reports",
     "moreDataText": null,
     "badgeImageUrl": null,
     "badgeAltText": null,
     "badgePressReleaseUrl": null,
-    "statusType": "baseline",
-    "statusLabel": "Baseline Year — 18.5",
-    "currentValue": "18.3",
-    "currentDescription": "Average ACT composite score (2024–25)",
+    "statusType": "approaching-target",
+    "statusLabel": "Approaching Target — 18.4",
+    "currentValue": "18.4",
+    "currentDescription": "Average ACT composite score (2025–26)",
     "whyItCounts": "Every North Carolina junior takes the ACT, giving families and educators a common measure of college readiness. Students who score higher open doors to more college choices and stronger career opportunities.",
-    "nextUpdate": "Fall 2026",
+    "nextUpdate": "Fall 2027",
     "notes": null,
     "dataSeries": [
       {
@@ -121,7 +121,7 @@
         "year": "2026",
         "baseline": null,
         "target": 18.8,
-        "actual": null
+        "actual": 18.4
       },
       {
         "year": "2027",
@@ -248,11 +248,11 @@
     "badgeAltText": "Highest AP Scores & Participation in NC History, 2025-2026",
     "badgePressReleaseUrl": "https://www.dpi.nc.gov/news/press-releases/2026/12/03/north-carolina-students-extend-advanced-placement-gains-continue-outpace-nation-participation-and",
     "statusType": "record-high",
-    "statusLabel": "Record High — 65.4%",
-    "currentValue": "72.1%",
-    "currentDescription": "Percentage of 10th, 11th, and 12th-graders who pass an Advanced Placement exam (2024–25)",
+    "statusLabel": "Record High — 73.7%",
+    "currentValue": "73.7%",
+    "currentDescription": "Percentage of 10th, 11th, and 12th-graders who pass an Advanced Placement exam (2025–26)",
     "whyItCounts": "Passing an AP exam proves a student can master college-level material. Students who earn a passing score can receive college credit, saving their families time and tuition while getting a head start on a degree.",
-    "nextUpdate": "November 2026",
+    "nextUpdate": "November 2027",
     "notes": null,
     "dataSeries": [
       {
@@ -271,7 +271,7 @@
         "year": "2026",
         "baseline": null,
         "target": 67.0,
-        "actual": null
+        "actual": 73.7
       },
       {
         "year": "2027",
@@ -889,12 +889,12 @@
     "badgeImageUrl": null,
     "badgeAltText": null,
     "badgePressReleaseUrl": null,
-    "statusType": "baseline",
-    "statusLabel": "Baseline Year — 83.4%",
-    "currentValue": "83.4%",
-    "currentDescription": "Percentage of school-aged children enrolled in public schools (2024–25)",
+    "statusType": null,
+    "statusLabel": null,
+    "currentValue": "83.3%",
+    "currentDescription": "Percentage of school-aged children enrolled in public schools (2025–26)",
     "whyItCounts": "Public schools serve every child regardless of income, ability, or background — providing meals, special education, and essential support services. Research shows students in diverse schools do better academically and build stronger connections.",
-    "nextUpdate": "July 2026",
+    "nextUpdate": "July 2027",
     "notes": null,
     "dataSeries": [
       {
@@ -913,7 +913,7 @@
         "year": "2026",
         "baseline": null,
         "target": 85.0,
-        "actual": null
+        "actual": 83.3
       },
       {
         "year": "2027",
