@@ -1,12 +1,12 @@
 ---
 cc_status: warm
 cc_strand: strategic-plan
-cc_updated: 2026-12-07
+cc_updated: 2026-12-17
 ---
 
 # HANDOFF — NCDPI Strategic Plan Site
 
-_Last updated: 2026-12-07. Session records: CHANGELOG.md._
+_Last updated: 2026-12-17. Session records: CHANGELOG.md._
 
 ## State
 
@@ -15,8 +15,11 @@ _Last updated: 2026-12-07. Session records: CHANGELOG.md._
   Connect, P1.F4 + P1.F5); Smartsheet zero churn since 11/9. 9 past-due
   labels, 3 "Launches in December, 2026" (P5.F1.A2, P6.F4.A4, P8.F3.A4).
   Blog walked through 12/3; next walk starts from 12/3.
-- AP badge is the 2025-26 version on both AP measures; **AP values
-  untouched — wait for Geoff** (Central Command, 12/7).
+- AP badge is the 2025-26 version on both AP measures.
+- **12/17: Geoff's 12/11 values on branch `claude/project-thread-9thfak`
+  (draft PR, not deployed):** P1.M4 73.7, P1.M2 18.4, P8.M2 83.3, P1.M5
+  102,018. P1.M3 AP Participation has no 2026 value yet (its "November 2026"
+  next-update is now past). See CHANGELOG 12/17 for open link questions.
 - **Next refresh: early January (1/1 or soon after).** The 3 December labels
   go stale on 1/1. Andy's standing call: build as of the run date and let
   late items show late; don't backdate or wait on the sheet owner. (Late
@@ -60,10 +63,9 @@ _Last updated: 2026-12-07. Session records: CHANGELOG.md._
    No answers since 9/4; all in `notes/geoff-open-questions.md`. Do not
    raise at kickoff; resume only when Andy brings Geoff news (incl. new AP
    numbers).
-2. **Two BiN source links need a human** (`data/measures.json`): P8.M2's
-   Statistical Profile link 403s to scripted clients
-   (`apps.schools.nc.gov/public/f?p=145:11::::::`) — Andy must click it;
-   P1.M8's Perkins link redirects `cte.ed.gov` → `octae.ed.gov` — update when
+2. **One BiN source link to update** (`data/measures.json`): P8.M2's
+   Statistical Profile link 403s to scripted clients but loads fine in a real
+   browser (checked 12/17); P1.M8's Perkins link redirects `cte.ed.gov` → `octae.ed.gov` — update when
    convenient.
 3. **Port the 9/29 preserve-actuals fix into `build-measures.py`** (BiN) —
    before any BiN regen.
