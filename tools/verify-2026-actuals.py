@@ -18,6 +18,12 @@ WHY THIS EXISTS (2026-09-01)
   to the corrected values (P1.M1 88.8 -> 89.0, P6.M1a 523 -> 521; brief:
   notes/STRAT-PLAN-PORT-2026-10-01.md).
 
+  2026-12-17: Geoff's 12/11 email adds four more (P1.M2 ACT 18.4, P1.M4 AP
+  performance 73.7, P8.M2 enrollment 83.3, P1.M5 AP course participation
+  102,018). ACT and enrollment MISS their 2026 targets, so EXPECTED now
+  carries the expected valence per measure (teal Meets / rust Below), and
+  BiN measures other than P1.M1 are reached through the carousel select.
+
 Run: python tools/verify-2026-actuals.py   (needs playwright, like verify-charts)
 """
 import asyncio
@@ -30,13 +36,18 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PORT = 8917
 TEAL = "#077890"
+RUST = "#B33A12"
 
-# measureId -> (page, expected 2026 actual, decreasing-goal?)
+# measureId -> (page, expected 2026 actual, decreasing-goal?, meets target?)
 EXPECTED = {
-    "P1.M1":  ("best-in-nation.html", 89.0, False),
-    "P1.M10": ("pillar.html?p=1",     59.2, False),
-    "P6.M1a": ("pillar.html?p=6",     521,  True),
-    "P6.M1b": ("pillar.html?p=6",     10,   True),
+    "P1.M1":  ("best-in-nation.html", 89.0,   False, True),
+    "P1.M2":  ("best-in-nation.html", 18.4,   False, False),
+    "P1.M4":  ("best-in-nation.html", 73.7,   False, True),
+    "P8.M2":  ("best-in-nation.html", 83.3,   False, False),
+    "P1.M5":  ("pillar.html?p=1",     102018, False, True),
+    "P1.M10": ("pillar.html?p=1",     59.2,   False, True),
+    "P6.M1a": ("pillar.html?p=6",     521,    True,  True),
+    "P6.M1b": ("pillar.html?p=6",     10,     True,  True),
 }
 
 # Same probe shape as verify-chart-scales.py, plus per-bar backgroundColor
@@ -82,8 +93,8 @@ def start_server():
     raise RuntimeError(f"local server never came up on port {PORT}")
 
 
-def check_bar(mid, chart, expected, failures):
-    """The 2026 bar shows the expected actual and paints teal."""
+def check_bar(mid, chart, expected, meets, failures):
+    """The 2026 bar shows the expected actual and paints the right valence."""
     try:
         idx = chart["labels"].index("2026")
     except ValueError:
@@ -95,10 +106,11 @@ def check_bar(mid, chart, expected, failures):
         failures.append(f"{mid}: 2026 bar value is {val}, expected {expected}")
     bg = ds["backgroundColor"]
     color = bg[idx] if isinstance(bg, list) else bg
-    if color != TEAL:
+    want, word = (TEAL, "teal (Meets Target)") if meets else (RUST, "rust (Below Target)")
+    if color != want:
         failures.append(
-            f"{mid}: 2026 bar color is {color!r}, expected teal {TEAL} "
-            f"(Meets Target) -- valence wrong, stop and investigate")
+            f"{mid}: 2026 bar color is {color!r}, expected {word} {want} "
+            f"-- valence wrong, stop and investigate")
 
 
 def check_flipped_trajectory(mid, chart, measure_series, failures):
@@ -128,18 +140,23 @@ async def run():
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         page = await browser.new_page(viewport={"width": 1400, "height": 3000})
-        for url in sorted({u for u, _, _ in EXPECTED.values()}):
+        bin_ids = [m["measureId"] for m in json.loads(
+            (REPO / "data" / "measures.json").read_text(encoding="utf-8"))]
+        for url in sorted({u for u, _, _, _ in EXPECTED.values()}):
             await page.goto(f"http://127.0.0.1:{PORT}/{url}")
             if "pillar" in url:
                 await page.click("text=Results")
             await page.wait_for_timeout(2000)
             charts = await page.evaluate(PROBE_JS)
-            for mid, (page_url, expected, decrease) in EXPECTED.items():
+            for mid, (page_url, expected, decrease, meets) in EXPECTED.items():
                 if page_url != url:
                     continue
-                # BiN loads with measure 1 (P1.M1) active; its canvases have
-                # fixed ids instead of measure-<ID> cards.
+                # BiN shows one measure at a time with fixed canvas ids
+                # instead of measure-<ID> cards: pick it in the carousel select.
                 if url.startswith("best-in-nation"):
+                    await page.select_option(".carousel-select", str(bin_ids.index(mid)))
+                    await page.wait_for_timeout(1200)
+                    charts = await page.evaluate(PROBE_JS)
                     bar = next((c for c in charts if c["canvasId"] == "measureChart"), None)
                 else:
                     bar = next((c for c in charts
@@ -147,7 +164,7 @@ async def run():
                 if bar is None:
                     failures.append(f"{mid}: no bar chart found on {url}")
                 else:
-                    check_bar(mid, bar, expected, failures)
+                    check_bar(mid, bar, expected, meets, failures)
                 if decrease:
                     traj = next((c for c in charts
                                  if c["measureId"] == mid and c["type"] == "line"), None)
@@ -155,8 +172,8 @@ async def run():
                         failures.append(f"{mid}: no trajectory chart found on {url}")
                     else:
                         check_flipped_trajectory(mid, traj, series_by_id[mid], failures)
-                # The card legend must now advertise the teal swatch.
-                if not url.startswith("best-in-nation"):
+                # The card legend must advertise the teal swatch.
+                if meets and not url.startswith("best-in-nation"):
                     # Attribute selector: the id contains a dot (measure-P6.M1a),
                     # which a bare #id selector would parse as a class boundary.
                     legend = await page.text_content(f'[id="measure-{mid}"]') or ""
@@ -170,7 +187,8 @@ async def run():
         for f in failures:
             print(f"  * {f}")
         return 1
-    print("\nPASS - all four 2026 actuals present, teal, and P6 axes flipped")
+    print(f"\nPASS - all {len(EXPECTED)} 2026 actuals present with the right "
+          f"valence, and P6 axes flipped")
     return 0
 
 
