@@ -2,6 +2,30 @@
 
 Newest session first. Started 2026-07-15; earlier history lives in `git log`.
 
+## 2026-12-17 — Geoff's 12/11 values: four 2026 actuals — DRAFT PR (not deployed)
+
+- **2026 actuals entered by hand** (no `build-measures.py` regen — it still
+  wipes `actual`): P1.M4 AP Performance **73.7%** (Record High holds: beats
+  72.1 / 65.4, meets 67.0), P1.M2 ACT **18.4** (below the 18.8 target, up from
+  18.3 → `approaching-target`; BiN shows no pill either way), P8.M2 Public
+  School Enrollment **83.3%** (below 85.0 and down from 83.4 → status left
+  null, the pillar builder's rule for a decline; BiN shows no pill), P1.M5 AP
+  Course Participation **102,018** (meets 101,500 → `on-target`).
+- Confirmed against sources: 73.7% and 102,018 in the Dec 2026 *Broaden
+  Successful Participation in Advanced Courses* report
+  (webservices.ncleg.gov/ViewDocSiteFile/121085, pp. 4, 10, 25); ACT 18.4 in
+  ACT's *2026 Average Scores by State* PDF (NC, 94% tested). 83.3% is a DPI
+  calculation, not checked.
+- 102,018 is the report's **2026–27** current-year enrollment, so P1.M5's
+  description says (2026–27). Its 2.6% growth implies 99,397 was 2025–26,
+  not the (2024–25) the old label said.
+- ACT source link → grad-class-database-2026 (also in
+  `LandingPage_MeasureDetailsText.csv`, so a regen keeps it). `nextUpdate`
+  rolled a year on all four. Stamp 2026-12-07 → 2026-12-17.
+- `verify-2026-actuals.py` now covers all 8 actuals with per-measure valence
+  (teal Meets / rust Below) and walks the BiN carousel. All five verify tools
+  PASS.
+
 ## 2026-12-07 — AP badge swap + December refresh — DEPLOYED
 
 - **AP badge → 2025-26 version** (Hallie's file,
